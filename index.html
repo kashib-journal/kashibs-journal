@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>Kashib's Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17130f;color:#eee4d2;font-family:Inter,sans-serif}
+header{padding:25px 8%;border-bottom:1px solid #493b2b;display:flex;justify-content:space-between}
+.logo{font:30px Georgia;color:#c2a477}
+header a{color:#c2a477;text-decoration:none;font-size:11px;letter-spacing:2px}
+.hero{text-align:center;padding:120px 20px 130px;background:radial-gradient(ellipse,#39291d,#17130f 70%)}
+.kicker{font-size:10px;letter-spacing:4px;color:#b69a6c}
+h1{font:clamp(65px,12vw,120px) Georgia;margin:40px 0 20px;line-height:.85}
+h1 em,h2 em{color:#b69a6c}
+.subtitle{font:24px Georgia;color:#c4b59f;line-height:1.5}
+.discover{display:inline-block;margin-top:35px;color:#d7c4a4;text-decoration:none;border-bottom:1px solid #b69a6c;padding-bottom:12px;font-size:10px;letter-spacing:2px}
+.intro{padding:80px 12%;background:#211b15}
+.label{font-size:10px;letter-spacing:3px;color:#b69a6c}
+.quote{font:clamp(28px,5vw,45px) Georgia;line-height:1.2}
+.collection{padding:90px 9%}
+h2{font:clamp(45px,7vw,70px) Georgia}
+.poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#241d16;border:1px solid #493b2b;padding:30px;cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#b69a6c}
+.category{color:#b69a6c;font-size:10px;letter-spacing:2px}
+.card h3{font:35px Georgia}
+.preview{font:19px Georgia;color:#c4b59f;line-height:1.5;white-space:pre-line}
+.read{color:#b69a6c;font-size:10px;letter-spacing:2px;margin-top:25px}
+.empty{color:#b9a991;font:24px Georgia}
+footer{text-align:center;padding:65px 20px;background:#211b15;color:#a99a83}
+footer h2{font:45px Georgia;color:#eee4d2}
+dialog{background:#211b15;color:#eee4d2;border:1px solid #b69a6c;width:min(650px,90%);padding:40px}
+dialog::backdrop{background:#000c}
+dialog h2{font:45px Georgia}
+#fullPoem{font:25px/1.6 Georgia;white-space:pre-line}
+.close{float:right;background:none;color:#eee4d2;border:0;font-size:28px}
+@media(max-width:600px){.hero{padding:95px 15px}.collection{padding:65px 7%}.intro{padding:60px 8%}}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">KJ.</div>
+<a href="#collection">THE JOURNAL ↗</a>
+</header>
+
+<section class="hero">
+<div class="kicker">A COLLECTION OF THOUGHTS</div>
+<h1>Kashib's<br><em>Journal.</em></h1>
+<p class="subtitle">Some feelings find their way<br>onto paper.</p>
+<a class="discover" href="#collection">EXPLORE THE JOURNAL ↓</a>
+</section>
+
+<section class="intro">
+<div class="label">A NOTE FROM THE WRITER</div>
+<p class="quote">"Not every feeling needs an explanation. Some simply need words."</p>
+</section>
+
+<section class="collection" id="collection">
+<div class="label">THE COLLECTION — 01</div>
+<h2>Words & <em>fragments.</em></h2>
+<div class="poems" id="poems"></div>
+</section>
+
+<footer>
+<p>✳</p>
+<h2>Thank you for reading.</h2>
+<p>© KASHIB'S JOURNAL</p>
+</footer>
+
+<dialog id="reader">
+<button class="close" onclick="reader.close()">×</button>
+<div class="category" id="fullCategory"></div>
+<h2 id="fullTitle"></h2>
+<div id="fullPoem"></div>
+</dialog>
+
+<script>
+/* Add your own poetry here */
+const poems = [
+{
+title:"Your first poem",
+category:"NOTES",
+body:"Your shayari will live here.\n\nReplace this text with your own words."
+},
+{
+title:"Unspoken words",
+category:"MEMORIES",
+body:"This space belongs to your thoughts.\n\nYour original poetry goes here."
+}
+];
+
+const container=document.getElementById("poems");
+
+poems.forEach((p,i)=>{
+const card=document.createElement("div");
+card.className="card";
+const category=document.createElement("div");
+category.className="category";
+category.textContent=p.category;
+const title=document.createElement("h3");
+title.textContent=p.title;
+const preview=document.createElement("div");
+preview.className="preview";
+preview.textContent=p.body;
+const read=document.createElement("div");
+read.className="read";
+read.textContent="READ THIS PIECE ↗";
+card.append(category,title,preview,read);
+card.onclick=()=>{
+document.getElementById("fullCategory").textContent=p.category;
+document.getElementById("fullTitle").textContent=p.title;
+document.getElementById("fullPoem").textContent=p.body;
+document.getElementById("reader").showModal();
+};
+container.appendChild(card);
+});
+</script>
+</body>
+</html>
