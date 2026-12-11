@@ -1,126 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17130f">
-<title>Kashib's Journal</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#100d0b">
+<title>RAAZ-E-QALAM — The pages know my secrets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#17130f;color:#eee4d2;font-family:Inter,sans-serif}
-header{padding:25px 8%;border-bottom:1px solid #493b2b;display:flex;justify-content:space-between}
-.logo{font:30px Georgia;color:#c2a477}
-header a{color:#c2a477;text-decoration:none;font-size:11px;letter-spacing:2px}
-.hero{text-align:center;padding:120px 20px 130px;background:radial-gradient(ellipse,#39291d,#17130f 70%)}
-.kicker{font-size:10px;letter-spacing:4px;color:#b69a6c}
-h1{font:clamp(65px,12vw,120px) Georgia;margin:40px 0 20px;line-height:.85}
-h1 em,h2 em{color:#b69a6c}
-.subtitle{font:24px Georgia;color:#c4b59f;line-height:1.5}
-.discover{display:inline-block;margin-top:35px;color:#d7c4a4;text-decoration:none;border-bottom:1px solid #b69a6c;padding-bottom:12px;font-size:10px;letter-spacing:2px}
-.intro{padding:80px 12%;background:#211b15}
-.label{font-size:10px;letter-spacing:3px;color:#b69a6c}
-.quote{font:clamp(28px,5vw,45px) Georgia;line-height:1.2}
-.collection{padding:90px 9%}
-h2{font:clamp(45px,7vw,70px) Georgia}
-.poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#241d16;border:1px solid #493b2b;padding:30px;cursor:pointer;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#b69a6c}
-.category{color:#b69a6c;font-size:10px;letter-spacing:2px}
-.card h3{font:35px Georgia}
-.preview{font:19px Georgia;color:#c4b59f;line-height:1.5;white-space:pre-line}
-.read{color:#b69a6c;font-size:10px;letter-spacing:2px;margin-top:25px}
-.empty{color:#b9a991;font:24px Georgia}
-footer{text-align:center;padding:65px 20px;background:#211b15;color:#a99a83}
-footer h2{font:45px Georgia;color:#eee4d2}
-dialog{background:#211b15;color:#eee4d2;border:1px solid #b69a6c;width:min(650px,90%);padding:40px}
-dialog::backdrop{background:#000c}
-dialog h2{font:45px Georgia}
-#fullPoem{font:25px/1.6 Georgia;white-space:pre-line}
-.close{float:right;background:none;color:#eee4d2;border:0;font-size:28px}
-@media(max-width:600px){.hero{padding:95px 15px}.collection{padding:65px 7%}.intro{padding:60px 8%}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#100d0b;--paper:#e8ddc9;--muted:#9c8972;--gold:#b99a6b;--line:#40352b}
+body{background:var(--bg);color:var(--paper);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100vh}
+.hidden{display:none!important}
+#entrance{display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 22px;position:relative;overflow:hidden}
+#entrance:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #6c5036;border-radius:50%;opacity:.25}
+#entrance:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #6c5036;border-radius:50%;opacity:.2}
+.enter-content{position:relative;z-index:1;max-width:600px}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.brand{font-family:'Cormorant Garamond',serif;font-size:clamp(43px,10vw,76px);font-weight:500;letter-spacing:3px;margin:28px 0 8px}
+.tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,5vw,27px);font-style:italic;color:#c8b69d}
+.ornament{color:var(--gold);margin:38px 0;font-size:20px}
+.enter-btn{background:transparent;border:1px solid var(--gold);color:var(--paper);padding:15px 38px;letter-spacing:4px;font-size:11px;transition:.3s}
+.enter-btn:hover{background:var(--gold);color:#100d0b}
+.signature{color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic}
+.bottom-note{position:absolute;bottom:25px;left:0;right:0;color:#716252;font-size:9px;letter-spacing:3px}
+#library{padding:0 7% 60px}
+header{height:85px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.header-brand{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:2px;color:var(--gold)}
+.header-small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.hero{padding:85px 0 65px;text-align:center;border-bottom:1px solid var(--line)}
+.hero h1{font:500 clamp(38px,8vw,65px) 'Cormorant Garamond',serif;margin:18px 0}
+.hero p{color:var(--muted);font:italic 20px 'Cormorant Garamond',serif}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:55px 0 25px}
+.section-head h2{font:500 34px 'Cormorant Garamond',serif}
+.section-head span{font-size:9px;letter-spacing:3px;color:var(--gold)}
+.empty{border:1px solid var(--line);padding:65px 20px;text-align:center;color:var(--muted)}
+.empty .symbol{font:40px 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:15px}
+.empty h3{font:italic 25px 'Cormorant Garamond',serif;color:var(--paper);margin-bottom:10px}
+.empty p{font-size:12px;line-height:1.8}
+footer{text-align:center;border-top:1px solid var(--line);padding:35px 10px;margin-top:65px}
+footer p{font:italic 18px 'Cormorant Garamond',serif;color:var(--muted);margin-bottom:10px}
+#reader{padding:25px 7% 60px}
+.back{background:none;border:0;color:var(--gold);letter-spacing:2px;font-size:11px;padding:15px 0}
+.reader-page{max-width:680px;margin:80px auto;text-align:center}
+.reader-page h2{font:500 42px 'Cormorant Garamond',serif;margin:25px 0}
+.reader-page .poem-text{white-space:pre-line;font:22px/2 'Cormorant Garamond',serif;color:#d9cbb6}
+.reader-page .signature{margin-top:45px}
+@media(max-width:600px){#library{padding-left:6%;padding-right:6%}.hero{padding:65px 0 50px}.section-head h2{font-size:29px}}
 </style>
 </head>
-
 <body>
-<header>
-<div class="logo">KJ.</div>
-<a href="#collection">THE JOURNAL ↗</a>
-</header>
 
-<section class="hero">
-<div class="kicker">A COLLECTION OF THOUGHTS</div>
-<h1>Kashib's<br><em>Journal.</em></h1>
-<p class="subtitle">Some feelings find their way<br>onto paper.</p>
-<a class="discover" href="#collection">EXPLORE THE JOURNAL ↓</a>
+<section id="entrance" class="screen">
+ <div class="enter-content">
+  <div class="eyebrow">A journal of untold words</div>
+  <div class="brand">RAAZ-E-QALAM</div>
+  <div class="tagline">The pages know my secrets.</div>
+  <div class="ornament">— ✦ —</div>
+  <button class="enter-btn" onclick="enterJournal()">ENTER THE JOURNAL</button>
+  <div style="margin-top:45px" class="signature">— by Kashib</div>
+ </div>
+ <div class="bottom-note">A PLACE FOR WORDS LEFT UNSAID</div>
 </section>
 
-<section class="intro">
-<div class="label">A NOTE FROM THE WRITER</div>
-<p class="quote">"Not every feeling needs an explanation. Some simply need words."</p>
+<section id="library" class="screen hidden">
+ <header>
+  <div>
+   <div class="header-brand">RAAZ-E-QALAM</div>
+   <div class="header-small">THE PERSONAL JOURNAL</div>
+  </div>
+  <div class="header-small">BY KASHIB</div>
+ </header>
+
+ <div class="hero">
+  <div class="eyebrow">Between silence &amp; words</div>
+  <h1>Every page holds a secret.</h1>
+  <p>Kuch alfaaz jo kahe nahi gaye… yahan likhe reh gaye.</p>
+ </div>
+
+ <div class="section-head">
+  <div>
+   <span>THE ARCHIVE</span>
+   <h2>Pages &amp; Poetry</h2>
+  </div>
+  <span>VOL. 01</span>
+ </div>
+
+ <div class="empty">
+  <div class="symbol">✧</div>
+  <h3>The pages are waiting.</h3>
+  <p>Abhi yahan koi shayari darj nahi hai.<br>Jald hi in safhon par alfaaz milenge.</p>
+ </div>
+
+ <footer>
+  <p>Some secrets are safer on paper.</p>
+  <div class="signature">— by Kashib</div>
+ </footer>
 </section>
 
-<section class="collection" id="collection">
-<div class="label">THE COLLECTION — 01</div>
-<h2>Words & <em>fragments.</em></h2>
-<div class="poems" id="poems"></div>
+<section id="reader" class="screen hidden">
+ <button class="back" onclick="goBack()">← BACK TO THE JOURNAL</button>
+ <div class="reader-page">
+  <div class="eyebrow">RAAZ-E-QALAM</div>
+  <h2 id="poemTitle"></h2>
+  <div class="poem-text" id="poemText"></div>
+  <div class="signature">— by Kashib</div>
+ </div>
 </section>
-
-<footer>
-<p>✳</p>
-<h2>Thank you for reading.</h2>
-<p>© KASHIB'S JOURNAL</p>
-</footer>
-
-<dialog id="reader">
-<button class="close" onclick="reader.close()">×</button>
-<div class="category" id="fullCategory"></div>
-<h2 id="fullTitle"></h2>
-<div id="fullPoem"></div>
-</dialog>
 
 <script>
-/* Add your own poetry here */
-const poems = [
-{
-title:"Your first poem",
-category:"NOTES",
-body:"Your shayari will live here.\n\nReplace this text with your own words."
-},
-{
-title:"Unspoken words",
-category:"MEMORIES",
-body:"This space belongs to your thoughts.\n\nYour original poetry goes here."
+function enterJournal(){
+ document.getElementById('entrance').classList.add('hidden');
+ document.getElementById('library').classList.remove('hidden');
+ window.scrollTo(0,0);
 }
-];
-
-const container=document.getElementById("poems");
-
-poems.forEach((p,i)=>{
-const card=document.createElement("div");
-card.className="card";
-const category=document.createElement("div");
-category.className="category";
-category.textContent=p.category;
-const title=document.createElement("h3");
-title.textContent=p.title;
-const preview=document.createElement("div");
-preview.className="preview";
-preview.textContent=p.body;
-const read=document.createElement("div");
-read.className="read";
-read.textContent="READ THIS PIECE ↗";
-card.append(category,title,preview,read);
-card.onclick=()=>{
-document.getElementById("fullCategory").textContent=p.category;
-document.getElementById("fullTitle").textContent=p.title;
-document.getElementById("fullPoem").textContent=p.body;
-document.getElementById("reader").showModal();
-};
-container.appendChild(card);
-});
+function goBack(){
+ document.getElementById('reader').classList.add('hidden');
+ document.getElementById('library').classList.remove('hidden');
+ window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
