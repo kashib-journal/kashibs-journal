@@ -48,7 +48,31 @@ footer p{font:italic 18px 'Cormorant Garamond',serif;color:var(--muted);margin-b
 .reader-page .poem-text{white-space:pre-line;font:22px/2 'Cormorant Garamond',serif;color:#d9cbb6}
 .reader-page .signature{margin-top:45px}
 @media(max-width:600px){#library{padding-left:6%;padding-right:6%}.hero{padding:65px 0 50px}.section-head h2{font-size:29px}}
-</style>
+</.poem-card{
+  border:1px solid var(--line);
+  padding:30px;
+  cursor:pointer;
+  transition:.3s;
+}
+.poem-card:hover{
+  border-color:var(--gold);
+  background:#191410;
+}
+.poem-card h3{
+  font:32px 'Cormorant Garamond',serif;
+  margin:15px 0;
+}
+.poem-card p{
+  color:var(--muted);
+  font:italic 18px 'Cormorant Garamond',serif;
+}
+.poem-card span{
+  display:block;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:25px;
+}>
 </head>
 <body>
 
@@ -87,7 +111,12 @@ footer p{font:italic 18px 'Cormorant Garamond',serif;color:var(--muted);margin-b
   <span>VOL. 01</span>
  </div>
 
- <div class="empty">
+ <div class="poem-card" onclick="openPoem()">
+  <div class="eyebrow">ENTRY NO. 001</div>
+  <h3>Khamoshi Se</h3>
+  <p>Usne kaha sab theek hai...</p>
+  <span>READ THE PAGE →</span>
+ </div>
   <div class="symbol">✧</div>
   <h3>The pages are waiting.</h3>
   <p>Abhi yahan koi shayari darj nahi hai.<br>Jald hi in safhon par alfaaz milenge.</p>
@@ -120,6 +149,13 @@ function goBack(){
  document.getElementById('library').classList.remove('hidden');
  window.scrollTo(0,0);
 }
-</script>
+</function openPoem(){
+ document.getElementById('library').classList.add('hidden');
+ document.getElementById('reader').classList.remove('hidden');
+ document.getElementById('poemTitle').textContent='Khamoshi Se';
+ document.getElementById('poemText').textContent=
+ 'Usne kaha sab theek hai, aur main bhi maan gaya khamoshi se,\\n\\nwarna jo toot kar bhi awaaz na kare… woh dil sirf mohabbat mein hi hota hai.';
+ window.scrollTo(0,0);
+ }>
 </body>
 </html>
